@@ -36,6 +36,8 @@ set -ga terminal-overrides ",*256col*:Tc"
    | .personal indicates personal secrets available  
    | .work indicates work machine
    +------------------------------------------------- */}}
-{{- if not .work }}
-set -g status-style "bg=cyan, fg=black"
+{{- if not .work -}}
+set -g status-style "bg=brightmagenta, fg=black"
+{{- else -}}
+set -g status-style "bg=brightgreen, fg=black"
 {{- end }}

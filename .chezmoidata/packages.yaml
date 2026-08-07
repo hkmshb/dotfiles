@@ -22,7 +22,6 @@ packages:
       - k3d
       - lima
       - lima-additional-guestagents
-      - opencode
       - pnpm
       - rbw
       - umlet
