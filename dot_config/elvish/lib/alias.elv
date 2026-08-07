@@ -54,6 +54,5 @@ edit:add-var jj-~      {|@a| jj edit @- $@a}
 edit:add-var jj+~      {|@a| jj edit @+ $@a}
 edit:add-var jj.ig~    {|@a| jj file untrack $@a}
 
-# hammerspoon
-edit:add-var hs-alert~ { hs -A -c "notifyTaskCompleted()" }
-
+# dstask
+edit:add-var t~        {|@a| dstask $@a}

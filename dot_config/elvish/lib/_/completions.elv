@@ -28,3 +28,18 @@ set edit:completion:arg-completer[c] = {|@argv|
   }
 }
 
+# replace by zoxide -- expose directly on rc.elv
+# c command with completion to change into sub-directories in the
+# projects directory
+fn c {|@dir|
+  var proj-dir = $E:PROJECTS
+  var n = (count $dir)
+
+  if (== $n 0) {
+    cd $proj-dir
+  } else {
+    cd $proj-dir/$dir[-1]
+  }
+}
+
+

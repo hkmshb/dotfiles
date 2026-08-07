@@ -80,3 +80,20 @@ var cmd-trac-summary = [
 
   }
 ]
+
+
+# TODO: still relevant?
+fn docker-psql {|db user @sql|
+  var data-dir = $E:PROJECTS/data/dump/
+  mkdir -p $data-dir
+
+  docker run --rm --name psql ^
+      -v $E:PROJECTS/data/dump:/mnt ^
+      -i alpine/psql ^
+      -h (host-ip) ^
+      -p 54320 ^
+      -U $user ^
+      -d $db -W ^
+      -c $@sql
+}
+
