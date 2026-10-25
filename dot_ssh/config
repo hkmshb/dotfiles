@@ -5,9 +5,11 @@ Host github.com
 	User git
   IdentityFile ~/.ssh/id_ed25519
 
-{{ if eq .chezmoi.os "darwin" }}
+Host dokku.docker
+  HostName 127.0.0.1
+  Port 3022
+
 Host *
   AddKeysToAgent yes
   UseKeychain yes
-{{ end }}
 

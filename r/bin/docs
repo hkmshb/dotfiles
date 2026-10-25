@@ -11,7 +11,9 @@ var cmd-get = [
   &func={|url|
     echo (styled 'fetching pages from:' green)' '$url
     wget --mirror --convert-links --adjust-extension --page-requisites ^
-         --no-parent --directory-prefix $E:PROJECTS/docs ^
+         --no-parent --wait 2 --directory-prefix $E:WORKSPACE/docs/lib ^
+         --execute robots=off --no-check-certificate ^
+         --user-agent="Mozilla/5.0 Chrome/120.0.0.0 Safari/537.36" ^
          $url
   }
   &err={|_|
@@ -22,7 +24,7 @@ var cmd-get = [
 
 var cmd-run = [
   &help="run http server to serve all html docs from a folder"
-  &func={|&port=(num 9090) &dir=$E:PROJECTS/docs|
+  &func={|&port=(num 9090) &dir=$E:WORKSPACE/docs/lib|
     python -m http.server -d $dir $port
   }
   &err={|_|

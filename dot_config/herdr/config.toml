@@ -1,0 +1,29 @@
+onboarding = false
+
+[ui]
+status_indicators = "dots"
+
+[ui.toast]
+delivery = "system"
+
+[theme]
+name = "terminal"
+auto_switch = false
+
+[keys]
+prefix = "ctrl+space"
+
+split_horizontal = "prefix+minus"
+split_vertical = "prefix+|"
+
+focus_pane_left = "alt+left"
+focus_pane_right = "alt+right"
+focus_pane_up = "alt+up"
+focus_pane_down = "alt+down"
+
+previous_tab = "shift+alt+left"
+next_tab = "shift+alt+right"
+
+reload_config = "prefix+r"
+rename_tab = "prefix+,"
+detach = "prefix+d"

@@ -2,6 +2,6 @@
 # -- eha ---
 #+----------------------------------------------------------+
 
-var proj-dir = $E:PROJECTS/eha
-var conf-dir  = $proj-dir/_secrets
+var proj-dir = $E:CODE/w/eha
+var keys-dir = $E:WORKSPACE/keys
 

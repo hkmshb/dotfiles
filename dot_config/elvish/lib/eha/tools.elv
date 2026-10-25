@@ -19,7 +19,7 @@ fn cloud-sql {|&server='gdb' &port=54320|
 
   var gcs = $v-val[host]
   var cred-name = 'gcp-db-cred_'$server'.json'
-  var cred-path = (path:join $vars:conf-dir $cred-name)
+  var cred-path = (path:join $vars:keys-dir'/eha' $cred-name)
 
   cloud-sql-proxy $gcs ^
                -c $cred-path ^

@@ -140,7 +140,7 @@ fn scaffold-cli {|@argz|
     call $scaffold~ $p-argz $opts
   } catch e {
     if (str:contains (to-string $e[reason]) "flag: help requested") {
-      echo (styled "usage: scaffold [-lang=go] name" yellow)
+      echo (styled "usage: scaffold [-lang=(go|ts)] name" yellow)
     } else {
       fail $e
     }
