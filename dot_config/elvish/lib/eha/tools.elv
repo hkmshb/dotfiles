@@ -3,6 +3,7 @@ use path
 use str
 
 use vars
+use utils/main
 use utils/tools
 
 # run cloud-sql-proxy to connect to a database on GCP
@@ -22,18 +23,18 @@ fn cloud-sql {|&server='gdb' &port=54320|
 
   cloud-sql-proxy $gcs ^
                -c $cred-path ^
-               -a (.host-ip) ^
+               -a (main:host-ip) ^
                -p $port
 }
 
 fn cloud-sql-cli {|@argz|
   try {
-    var opts _ = (flag:parse $argz [
+    var opts p-argz = (flag:parse $argz [
       [server '' 'target server']
       [port (num 54320) 'target port']
     ])
 
-    call $cloud-sql~ $opts
+    call $cloud-sql~ $p-argz $opts
   } catch e {
     if (str:contains (to-string $e[reason]) "flag: help requested") {
       echo (styled "usage: cloud-sql [-server=(dev|gdb)] [-port=54320]" yellow)

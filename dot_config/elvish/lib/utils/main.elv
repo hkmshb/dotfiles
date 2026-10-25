@@ -1,4 +1,6 @@
 use flag
+use os
+use re
 use str
 
 
@@ -60,11 +62,10 @@ fn replace-each {|@patterns|
 #+----------------------------------------------------+
 
 fn scaffold {|&lang='go' name|
-  var target-langs = [&go=$true]
+  var target-langs = [&go=$true &ts=$true]
   if (not (has-key $target-langs $lang)) {
     var names = [(keys $target-langs)]
-    echo (styled 'lang "'$lang'" unknown. expected any of: '(str:join ',' $names) red)
-    exit 1
+    echo (styled 'target lang not specified' yellow)
   }
 
   # ensure target folder/project doesn't already exist
@@ -76,7 +77,7 @@ fn scaffold {|&lang='go' name|
   
   # create project folder and necessary files
   echo (styled '... creating project scaffold' cyan)
-  mkdir -p $proj-dir/{.log/pm,docs}
+  mkdir -p $proj-dir/{.tmp,docs}
   touch $proj-dir/{.gitignore,.editorconfig,.justfile,README.md}
 
   # set default contents for editorconfig & justfile
@@ -87,8 +88,8 @@ fn scaffold {|&lang='go' name|
     "charset = utf-8"
     "indent_size = 2"
     "indent_style = space"
-    "trim_trailing_whitespace = true"
     "insert_final_newline = true"
+    "trim_trailing_whitespace = true"
   ]) > $proj-dir/.editorconfig
 
   echo (styled '... add content: .justfile' cyan)
@@ -112,6 +113,12 @@ fn scaffold {|&lang='go' name|
     # create go module
     echo (styled '... creating go module' cyan)
     go mod init -C $name 'hazeltek.net/p/'$name
+  } elif (==s $lang "ts") {
+    echo (styled '... set .gitignore for ts' cyan)
+    gibo dump node > $proj-dir/.gitignore
+
+    # create package 
+    pnpm create vite $name
   }
 
   # done

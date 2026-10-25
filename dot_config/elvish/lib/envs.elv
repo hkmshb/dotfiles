@@ -9,8 +9,9 @@ set E:TERM      = xterm-256color
 # --------------------------------------------
 
 ## misc
-set E:CZROOT    = $E:HOME/.local/share/chezmoi
-set E:PROJECTS  = $E:HOME/projects
+set E:CZROOT          = $E:HOME/.local/share/chezmoi
+set E:PROJECTS        = $E:HOME/projects
+set E:DSTASK_GIT_REPO = $E:PROJECTS/tasks
 
 ## android
 set E:ANDROID_HOME     = $E:HOME/Library/Android/sdk

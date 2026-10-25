@@ -56,3 +56,7 @@ edit:add-var jj.ig~    {|@a| jj file untrack $@a}
 
 # dstask
 edit:add-var t~        {|@a| dstask $@a}
+
+# tmux
+edit:add-var tmux.alt~ {|@a| tmux $@a ';' set status-style "bg=brightwhite,fg=black" }
+
