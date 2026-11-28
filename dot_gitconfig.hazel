@@ -1,5 +1,5 @@
 [user]
-    email = s.abdulhakeeem@gmail.com
+    email = hkmshb@gmail.com
     name  = hkmshb
 [core]
     sshCommand = ssh -i ~/.ssh/id_ed25519

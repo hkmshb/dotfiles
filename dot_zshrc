@@ -1,0 +1,39 @@
+#!/usr/bin/env zsh
+
+export CODE=$HOME/code
+export CZROOT=$HOME/.local/share/chezmoi
+export DSTASK_GIT_REPO=$HOME/ws/tasks
+export WORKSPACE=$HOME/ws
+export XDG_CONFIG_HOME=$HOME/.config
+
+## pnpm
+export PNPM_HOME=$HOME/Library/pnpm
+
+## podman
+export DOCKER_SOCKET=/run/user/503/podman/podman.sock
+
+# initialize autocomplete here, otherwise functions won't be loaded
+autoload -U compinit
+compinit
+
+# Better history
+# Credits to https://coderwall.com/p/jpj_6q/zsh-better-history-searching-with-arrow-keys
+autoload -U up-line-or-beginning-search
+autoload -U down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+
+bindkey "^[[A" up-line-or-beginning-search      # Up
+bindkey "^[[B" down-line-or-beginning-search    # Down
+
+autoload -Uz compinit
+zstyle ':completion:*' menu select
+
+## initialize tools
+eval "$(direnv hook zsh)"
+eval "$(mise activate zsh)"
+eval "$(starship init zsh)"
+eval "$(zoxide init zsh)"
+
+source $CZROOT/r/zsh/alias.sh
+
