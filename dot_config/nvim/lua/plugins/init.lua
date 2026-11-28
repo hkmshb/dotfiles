@@ -178,6 +178,24 @@ return {
     },
   },
   {
+    "ngynkvn/gotmpl.nvim",
+    config = function()
+      require("gotmpl").setup {
+        -- Your custom settings if needed
+      }
+    end,
+  },
+  {
+    "nicolasgb/jj.nvim",
+    version = "*", -- Use latest stable release
+    lazy = false,
+    -- Or from the main branch (uncomment the branch line and comment the version line)
+    -- branch = "main",
+    config = function()
+      require("jj").setup {}
+    end,
+  },
+  {
     "iamcco/markdown-preview.nvim",
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
     ft = { "markdown" },
@@ -185,6 +203,22 @@ return {
     init = function()
       vim.g.mkdp_filetypes = { "markdown" }
     end,
+  },
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    enabled = true,
+    ft = { "markdown" },
+    -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' },       -- if you use the mini.nvim suite
+    -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.icons' },      -- if you use standalone mini plugins
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" }, -- if you prefer nvim-web-devicons
+    ---@module 'render-markdown'
+    ---@type render.md.UserConfig
+    opts = {},
+  },
+  {
+    "OXY2DEV/markview.nvim",
+    enabled = false,
+    lazy = false,
   },
   {
     "kevinhwang91/nvim-ufo",
@@ -268,24 +302,6 @@ return {
         provider_selector = function(bufnr, filetype, buftype)
           return { "treesitter", "indent" }
         end,
-      }
-    end,
-  },
-  {
-    "nicolasgb/jj.nvim",
-    version = "*", -- Use latest stable release
-    lazy = false,
-    -- Or from the main branch (uncomment the branch line and comment the version line)
-    -- branch = "main",
-    config = function()
-      require("jj").setup {}
-    end,
-  },
-  {
-    "ngynkvn/gotmpl.nvim",
-    config = function()
-      require("gotmpl").setup {
-        -- Your custom settings if needed
       }
     end,
   },
