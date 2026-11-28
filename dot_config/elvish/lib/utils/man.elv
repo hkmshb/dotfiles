@@ -19,6 +19,7 @@ fn cheatsheet {|&scope='all'|
       'toggle zoom:             <prefix> z'
       'kill pane:               <prefix> x'
       'show pane numbers:       <prefix> q'
+      ''
     ])
   }
   if (or (==s $scope 'all') (==s $scope 'jj')) {
@@ -27,6 +28,23 @@ fn cheatsheet {|&scope='all'|
       '-------------------------------------------'
       ':: session'
       'switch/track remote branch     jj bookmark track {name} --remote=origin'
+      ''
+    ])
+  }
+  if (or(== $scope 'all') (==s $scope 'agent')) {
+    echo (str:join "\n" [
+      'agent'
+      '-------------------------------------------'
+      ':: categories'
+      '>> research and reasoning (high)'
+      '     - nemotron-3.5-super-vl-free'
+      '     - mimo-v2.6-flash'
+      '>> complex coding (med)'
+      '     - deepseek-v4.1-flash-free'
+      '     - big-pickle'
+      '>> simple tasks (low)'
+      '     - nemotron-3.5-lightning'
+      '     - gpt-5-nano'
       ''
     ])
   }

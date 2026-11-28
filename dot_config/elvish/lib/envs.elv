@@ -11,8 +11,9 @@ set E:TERM      = xterm-256color
 ## misc
 set E:CODE            = $E:HOME/code
 set E:CZROOT          = $E:HOME/.local/share/chezmoi
-set E:WORKSPACE       = $E:HOME/ws
 set E:DSTASK_GIT_REPO = $E:HOME/ws/tasks
+set E:WORKSPACE       = $E:HOME/ws
+set E:XDG_CONFIG_HOME = $E:HOME/.config
 
 ## android
 set E:ANDROID_HOME     = $E:HOME/Library/Android/sdk
