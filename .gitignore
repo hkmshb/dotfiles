@@ -1,6 +1,8 @@
 .log
 [_.]tmp/
 */jj/repos/
+dot_agents/skills/openspec*/
 
 .git
 .jj
+
